@@ -5,7 +5,7 @@ const LABELS = { day: 'Day', week: 'Week', month: 'Month', year: 'Year' };
 const navButton =
   'h-9 rounded-md border border-line bg-surface px-3 text-sm font-medium text-ink hover:bg-accent-soft';
 
-export default function CalendarHeader({ view, date, onViewChange, onPrev, onNext, onToday, onNewEvent }) {
+export default function CalendarHeader({ view, date, weekStartsOn = 0, onViewChange, onPrev, onNext, onToday, onNewEvent }) {
   return (
     <header className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
       <div className="flex items-center gap-2">
@@ -21,7 +21,7 @@ export default function CalendarHeader({ view, date, onViewChange, onPrev, onNex
       </div>
 
       <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-tight sm:text-2xl" aria-live="polite">
-        {getTitle(view, date)}
+        {getTitle(view, date, weekStartsOn)}
       </h1>
 
       <button

@@ -3,8 +3,8 @@ import { events as eventsApi } from '../api/client.js';
 import { getVisibleRange } from '../utils/events';
 
 // Loads the events visible in the current view. Call reload() after creating, editing or deleting.
-export default function useEvents(view, date) {
-  const { from, to } = getVisibleRange(view, date);
+export default function useEvents(view, date, weekStartsOn = 0) {
+  const { from, to } = getVisibleRange(view, date, weekStartsOn);
   const fromMs = from.getTime();
   const toMs = to.getTime();
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from './context.js';
 
 const inputClass =
-  'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600';
+  'mt-1 w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 export default function AuthPage() {
   const { login, register } = useAuth();
@@ -38,23 +38,23 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-gray-900">Simplroutine</h1>
-        <p className="mt-1 text-sm text-gray-500">{isRegister ? 'Create your account' : 'Log in to your schedule'}</p>
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+      <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-6 shadow-sm">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">Simplroutine</h1>
+        <p className="mt-1 text-sm text-muted">{isRegister ? 'Create your account' : 'Log in to your schedule'}</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {isRegister && (
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-ink">
               Name (optional)
               <input className={inputClass} type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             </label>
           )}
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-ink">
             Email
             <input className={inputClass} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-ink">
             Password
             <input
               className={inputClass}
@@ -64,11 +64,11 @@ export default function AuthPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            {isRegister && <span className="mt-1 block text-xs font-normal text-gray-500">At least 8 characters</span>}
+            {isRegister && <span className="mt-1 block text-xs font-normal text-muted">At least 8 characters</span>}
           </label>
 
           {error && (
-            <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p role="alert" className="rounded-md border border-now/40 bg-now/10 px-3 py-2 text-sm text-ink">
               {error}
             </p>
           )}
@@ -76,15 +76,15 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+            className="w-full rounded-md bg-accent px-3 py-2 text-sm font-medium text-white hover:brightness-110 disabled:opacity-60"
           >
             {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-muted">
           {isRegister ? 'Already have an account?' : 'New here?'}{' '}
-          <button type="button" onClick={switchMode} className="font-medium text-blue-600 hover:underline">
+          <button type="button" onClick={switchMode} className="font-medium text-accent-text hover:underline">
             {isRegister ? 'Log in' : 'Create an account'}
           </button>
         </p>

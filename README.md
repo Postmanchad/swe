@@ -1,5 +1,19 @@
 # Simplroutine — Educational Planner & Calendar
 
+<<<<<<< HEAD
+   ## Prerequisites
+   - Docker & Docker Compose
+   - Node.js (v18+) & npm
+
+   ## How to Run the Application
+
+   1. **Start the Backend API & PostgreSQL Database:**
+      From the project root (`~/swe`):
+      
+```bash
+      docker compose up -d
+ 
+=======
 Simplroutine is a full-stack educational planner, calendar, goal tracker, and productivity insights web application built for students to manage courses, assignments, study tasks, personal goals, calendar synchronization, and custom display/week-start preferences.
 
 ## Tech Stack
@@ -73,3 +87,4 @@ cd ~/swe && cat << 'EOF' > README.md
 
 ```
 
+>>>>>>> origin/main

@@ -1,16 +1,36 @@
 @import "tailwindcss";
 
+/* Light theme. Every color in the app comes from these variables. */
 @theme {
   --color-canvas: #eef1f6;
   --color-surface: #ffffff;
   --color-ink: #14213d;
-  --color-muted: #66708a;
+  --color-muted: #5d6783;
   --color-line: #d9dfea;
   --color-accent: #3a5bdb;
+  --color-accent-text: #3a5bdb;
   --color-accent-soft: #e4e9fb;
   --color-now: #d6455d;
+  --color-danger: #b4233f;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Dark theme. The accent variables are set from JavaScript (utils/preferences.js) so the user can pick the color. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #0e1526;
+  --color-surface: #172036;
+  --color-ink: #e6eaf5;
+  --color-muted: #9aa5c0;
+  --color-line: #2b3856;
+  --color-accent-soft: #243366;
+  --color-now: #f0647c;
+  --color-danger: #ff8fa0;
 }
 
 html,
@@ -32,6 +52,6 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-text);
   outline-offset: 2px;
 }

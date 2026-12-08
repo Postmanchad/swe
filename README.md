@@ -17,11 +17,16 @@ Simplroutine is a full-stack educational planner, calendar, goal tracker, and pr
 ## How to Run the Application
 
 ### 1. Start the Database and Backend API
-From the project root directory (`~/swe`), start the containerized PostgreSQL database and backend API service:### 2. 
+From the project root directory (`~/swe`), start the containerized PostgreSQL database and backend API service:
 ```bash
 docker compose up -d 
 
 ### 2. Start the Frontend Web App:
-cd frontend
+      cd frontend
       npm install
       npm run dev
+(- Open `http://localhost:5173` in your browser.)
+
+### 3. Run the Unit Test Suite:
+      cd frontend
+      npm test

@@ -2,31 +2,47 @@ import { useMemo, useState } from 'react';
 import AssignmentModal from '../components/AssignmentModal';
 import CalendarHeader from '../components/CalendarHeader';
 import EventModal from '../components/EventModal';
+import GoalModal from '../components/GoalModal';
 import MonthView from '../components/MonthView';
+import TaskModal from '../components/TaskModal';
 import TimeGrid from '../components/TimeGrid';
 import YearView from '../components/YearView';
 import useEvents from '../hooks/useEvents';
 import { useAssignments, useCourses } from '../hooks/useAcademics';
+import { useGoals, useTasks } from '../hooks/useGoals';
 import { getWeekDays, shiftDate, startOfDay } from '../utils/calendar';
-import { assignmentToItem } from '../utils/dueItems';
 import { eventDayKeys, getVisibleRange } from '../utils/events';
+import { usePreferences } from '../preferences/context.js';
+import { assignmentToItem, getCalendarDueItems } from '../utils/dueItems';
 
 export default function CalendarPage() {
-  const [view, setView] = useState('month');
+  const { prefs } = usePreferences();
+  const weekStartsOn = prefs.weekStartsOn;
+  const [view, setView] = useState(() => prefs.defaultView);
   const [date, setDate] = useState(() => startOfDay(new Date()));
   const [target, setTarget] = useState(null); // null, { mode: 'create', start } or { mode: 'edit', id }
-  const [dueTarget, setDueTarget] = useState(null); // an assignment being edited, or null
+  const [dueTarget, setDueTarget] = useState(null); // an assignment being edited
+  const [goalTarget, setGoalTarget] = useState(null); // a goal being edited
+  const [taskTarget, setTaskTarget] = useState(null); // a task being edited
   const today = startOfDay(new Date());
 
-  const events = useEvents(view, date);
-  const { from, to } = getVisibleRange(view, date);
+  const events = useEvents(view, date, weekStartsOn);
+  const { from, to } = getVisibleRange(view, date, weekStartsOn);
   const due = useAssignments({ due_from: from, due_to: to, sort: 'due', limit: 500 });
   const courses = useCourses();
+  const goals = useGoals({ sort: 'target', limit: 500 });
+  const tasks = useTasks();
 
-  // Events and assignment due dates are drawn together by the same views.
-  const items = useMemo(() => [...events.events, ...due.items.map(assignmentToItem)], [events.events, due.items]);
+  // Events, assignment due dates, and the goals and tasks switched on for the calendar are drawn together.
+  const items = useMemo(
+    () => [
+      ...events.events,
+      ...getCalendarDueItems(due.items, goals.items),
+    ],
+    [events.events, due.items, goals.items, tasks.items],
+  );
   const eventKeys = useMemo(() => eventDayKeys(items), [items]);
-  const error = events.error || due.error;
+  const error = events.error || due.error || goals.error || tasks.error;
 
   const openDay = (day) => {
     setDate(day);
@@ -39,6 +55,8 @@ export default function CalendarPage() {
   const createAt = (start) => setTarget({ mode: 'create', start });
   const openItem = (item) => {
     if (item.kind === 'assignment') setDueTarget(item.assignment);
+    else if (item.kind === 'goal') setGoalTarget(item.record);
+    else if (item.kind === 'task') setTaskTarget(item.record);
     else setTarget({ mode: 'edit', id: item.id });
   };
   const saved = () => {
@@ -49,12 +67,20 @@ export default function CalendarPage() {
     setDueTarget(null);
     due.reload();
   };
+  // A goal's progress comes from its tasks, and deleting a goal deletes its tasks, so reload both.
+  const planSaved = () => {
+    setGoalTarget(null);
+    setTaskTarget(null);
+    goals.reload();
+    tasks.reload();
+  };
 
   return (
     <div className="flex h-full flex-col">
       <CalendarHeader
         view={view}
         date={date}
+        weekStartsOn={weekStartsOn}
         onViewChange={setView}
         onPrev={() => setDate((d) => shiftDate(view, d, -1))}
         onNext={() => setDate((d) => shiftDate(view, d, 1))}
@@ -73,8 +99,10 @@ export default function CalendarPage() {
             onClick={() => {
               events.reload();
               due.reload();
+              goals.reload();
+              tasks.reload();
             }}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-accent-text hover:underline"
           >
             Retry
           </button>
@@ -85,6 +113,7 @@ export default function CalendarPage() {
         {view === 'month' && (
           <MonthView
             date={date}
+            weekStartsOn={weekStartsOn}
             today={today}
             events={items}
             onSelectDay={openDay}
@@ -94,7 +123,7 @@ export default function CalendarPage() {
         )}
         {view === 'week' && (
           <TimeGrid
-            days={getWeekDays(date)}
+            days={getWeekDays(date, weekStartsOn)}
             today={today}
             events={items}
             onSelectDay={openDay}
@@ -106,7 +135,7 @@ export default function CalendarPage() {
           <TimeGrid days={[date]} today={today} events={items} onCreate={createAt} onOpenEvent={openItem} />
         )}
         {view === 'year' && (
-          <YearView date={date} today={today} eventKeys={eventKeys} onSelectMonth={openMonth} onSelectDay={openDay} />
+          <YearView date={date} today={today} weekStartsOn={weekStartsOn} eventKeys={eventKeys} onSelectMonth={openMonth} onSelectDay={openDay} />
         )}
       </main>
 
@@ -119,7 +148,7 @@ export default function CalendarPage() {
         />
       )}
 
-      {/* Wait for the course list so the course dropdown is filled in. */}
+      {/* The forms below wait for the lists they fill their dropdowns from. */}
       {dueTarget && !courses.loading && (
         <AssignmentModal
           key={dueTarget.id}
@@ -127,6 +156,18 @@ export default function CalendarPage() {
           courses={courses.items}
           onClose={() => setDueTarget(null)}
           onSaved={dueSaved}
+        />
+      )}
+      {goalTarget && (
+        <GoalModal key={goalTarget.id} goal={goalTarget} onClose={() => setGoalTarget(null)} onSaved={planSaved} />
+      )}
+      {taskTarget && !goals.loading && (
+        <TaskModal
+          key={taskTarget.id}
+          task={taskTarget}
+          goals={goals.items}
+          onClose={() => setTaskTarget(null)}
+          onSaved={planSaved}
         />
       )}
     </div>

@@ -18,7 +18,7 @@ export default function AuthGate({ children }) {
         <button
           type="button"
           onClick={logout}
-          className="rounded px-2 py-0.5 font-medium text-accent hover:bg-accent-soft"
+          className="rounded px-2 py-0.5 font-medium text-accent-text hover:bg-accent-soft"
         >
           Log out
         </button>

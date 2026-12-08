@@ -61,8 +61,7 @@ export default function GoalModal({ goal, defaultKind, onClose, onSaved }) {
             maxLength={200}
           />
         </div>
-
-        <div className="grid grid-cols-2 gap-3">
+<div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="goal-kind" className={labelClass}>
               Type
@@ -89,7 +88,22 @@ export default function GoalModal({ goal, defaultKind, onClose, onSaved }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="flex items-center gap-2 my-2">
+          <input
+            type="checkbox"
+            id="show-on-calendar"
+            checked={form.showOnCalendar ?? true}
+            onChange={(e) => set('showOnCalendar', e.target.checked)}
+            className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          />
+          <label htmlFor="show-on-calendar" className="text-sm font-medium text-gray-700 cursor-pointer">
+            Show target date on Calendar
+          </label>
+        </div>
+
+
+
+          <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="goal-priority" className={labelClass}>
               Priority
@@ -155,19 +169,19 @@ export default function GoalModal({ goal, defaultKind, onClose, onSaved }) {
 
         <div className="flex items-center gap-2 pt-1">
           {isEdit && (
-            <button type="button" onClick={handleDelete} disabled={saving} className={dangerButton}>
-              Delete
-            </button>
-          )}
-          <div className="flex-1" />
-          <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+          <button type="button" onClick={handleDelete} disabled={saving} className={dangerButton}>
+            Delete
           </button>
-          <button type="submit" disabled={saving} className={primaryButton}>
-            {saving ? 'Saving…' : 'Save'}
-          </button>
-        </div>
-      </form>
-    </Modal>
-  );
+        )}
+        <div className="flex-1" />
+        <button type="button" onClick={onClose} className={secondaryButton}>
+          Cancel
+        </button>
+        <button type="submit" disabled={saving} className={primaryButton}>
+          {saving ? 'Saving...' : 'Save'}
+        </button>
+      </div>
+    </form>
+  </Modal>
+);
 }

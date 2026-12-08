@@ -8,9 +8,10 @@ import {
   isSameMonth,
 } from '../utils/calendar';
 import { toDateInput } from '../utils/events';
+import { weekdayNames } from '../utils/preferences';
 
-function MiniMonth({ month, today, eventKeys, onSelectMonth, onSelectDay }) {
-  const grid = getMonthGrid(month);
+function MiniMonth({ month, today, eventKeys, weekStartsOn, onSelectMonth, onSelectDay }) {
+  const grid = getMonthGrid(month, weekStartsOn);
   const isCurrentMonth = isSameMonth(month, today);
 
   return (
@@ -19,14 +20,14 @@ function MiniMonth({ month, today, eventKeys, onSelectMonth, onSelectDay }) {
         type="button"
         onClick={() => onSelectMonth(month)}
         className={`mb-2 rounded px-1 text-base font-semibold hover:bg-accent-soft ${
-          isCurrentMonth ? 'text-accent' : 'text-ink'
+          isCurrentMonth ? 'text-accent-text' : 'text-ink'
         }`}
       >
         {MONTH_NAMES[month.getMonth()]}
       </button>
 
       <div className="grid grid-cols-7 text-center text-xs">
-        {WEEKDAY_LONG.map((name) => (
+        {weekdayNames(weekStartsOn, WEEKDAY_LONG).map((name) => (
           <span key={name} className="py-1 text-muted" aria-hidden="true">
             {name[0]}
           </span>
@@ -63,7 +64,7 @@ function MiniMonth({ month, today, eventKeys, onSelectMonth, onSelectDay }) {
   );
 }
 
-export default function YearView({ date, today, eventKeys, onSelectMonth, onSelectDay }) {
+export default function YearView({ date, today, eventKeys, weekStartsOn = 0, onSelectMonth, onSelectDay }) {
   return (
     <div className="grid h-full grid-cols-1 content-start gap-4 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {getYearMonths(date.getFullYear()).map((month) => (
@@ -72,6 +73,7 @@ export default function YearView({ date, today, eventKeys, onSelectMonth, onSele
           month={month}
           today={today}
           eventKeys={eventKeys}
+          weekStartsOn={weekStartsOn}
           onSelectMonth={onSelectMonth}
           onSelectDay={onSelectDay}
         />

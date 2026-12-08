@@ -21,6 +21,7 @@ describe('goalPayloadFromForm', () => {
       priority: 'medium',
       status: 'active',
       target_date: null,
+      show_on_calendar: true, // <--- Add this line
     });
   });
 
@@ -61,7 +62,8 @@ describe('goalPayloadFromForm', () => {
       priority: 'high',
       status: 'active',
       target_date: '2027-03-01',
-    });
+      show_on_calendar: true, // <--- Add this line   
+ });
   });
 });
 

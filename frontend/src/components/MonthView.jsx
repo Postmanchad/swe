@@ -1,16 +1,17 @@
 import { WEEKDAY_SHORT, describeDate, getMonthGrid, isSameDay, isSameMonth } from '../utils/calendar';
 import { getEventsForDay } from '../utils/events';
+import { weekdayNames } from '../utils/preferences';
 import EventChip from './EventChip';
 
 const MAX_CHIPS = 3;
 
-export default function MonthView({ date, today, events, onSelectDay, onCreate, onOpenEvent }) {
-  const grid = getMonthGrid(date);
+export default function MonthView({ date, today, events, weekStartsOn = 0, onSelectDay, onCreate, onOpenEvent }) {
+  const grid = getMonthGrid(date, weekStartsOn);
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-line bg-surface">
       <div className="grid grid-cols-7 border-b border-line">
-        {WEEKDAY_SHORT.map((name) => (
+        {weekdayNames(weekStartsOn, WEEKDAY_SHORT).map((name) => (
           <div key={name} className="px-2 py-2 text-sm font-medium text-muted">
             {name}
           </div>

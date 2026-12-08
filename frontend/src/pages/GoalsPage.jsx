@@ -105,7 +105,7 @@ export default function GoalsPage() {
               setActionError('');
               reloadAll();
             }}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-accent-text hover:underline"
           >
             Retry
           </button>

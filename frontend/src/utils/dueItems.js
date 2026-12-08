@@ -20,3 +20,28 @@ export function assignmentToItem(a) {
     assignment: a, // the full record, used when the item is clicked to edit it
   };
 }
+
+export function goalToItem(goal) {
+  if (!goal.target_date || goal.show_on_calendar === false) return null;
+  return {
+    kind: 'goal',
+    id: `goal-${goal.id}`,
+    title: goal.title,
+    color: '#6366f1',
+    start: goal.target_date,
+    end: goal.target_date,
+    all_day: true,
+    recurring: false,
+    done: goal.status === 'completed',
+    overdue: false,
+    goal: goal,
+  };
+}
+
+export function getCalendarDueItems(assignments = [], goals = []) {
+  const assignmentItems = assignments.map(assignmentToItem).filter(Boolean);
+  const goalItems = goals.map(goalToItem).filter(Boolean);
+  return [...assignmentItems, ...goalItems];
+}
+
+

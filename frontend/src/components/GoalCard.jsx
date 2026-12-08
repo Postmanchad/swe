@@ -3,7 +3,7 @@ import { PRIORITY_DOT, priorityLabel } from '../utils/academic';
 import { formatDateOnly, goalStatusLabel, kindLabel, progressLabel, targetTone } from '../utils/goals';
 import ProgressBar from './ProgressBar';
 
-const OVERDUE_RED = '#b4233f';
+const OVERDUE_RED = 'var(--color-danger)';
 
 function TaskRow({ task, busy, onToggle, onEdit }) {
   const done = task.status === 'done';
@@ -97,7 +97,7 @@ export default function GoalCard({ goal, tasks, expanded, busyTaskId, onToggleEx
         type="button"
         aria-expanded={expanded}
         onClick={() => onToggleExpand(goal.id)}
-        className="mt-2 rounded px-1 py-0.5 text-sm font-medium text-accent hover:bg-accent-soft"
+        className="mt-2 rounded px-1 py-0.5 text-sm font-medium text-accent-text hover:bg-accent-soft"
       >
         {expanded ? 'Hide tasks' : `Tasks (${goal.task_done}/${goal.task_total})`}
       </button>

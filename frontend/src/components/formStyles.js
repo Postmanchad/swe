@@ -3,4 +3,4 @@ export const labelClass = 'mb-1 block text-sm font-medium text-ink';
 export const primaryButton =
   'h-9 rounded-md bg-accent px-4 text-sm font-medium text-white hover:brightness-110 disabled:opacity-60';
 export const secondaryButton = 'h-9 rounded-md border border-line px-3 text-sm font-medium hover:bg-accent-soft';
-export const dangerButton = 'h-9 rounded-md px-3 text-sm font-medium text-[#b4233f] hover:bg-now/10 disabled:opacity-50';
+export const dangerButton = 'h-9 rounded-md px-3 text-sm font-medium text-danger hover:bg-now/10 disabled:opacity-50';

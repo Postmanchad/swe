@@ -113,7 +113,7 @@ export default function CourseModal({ course, onClose, onSaved, onDeleted }) {
                 aria-label={c.name}
                 aria-pressed={form.color === c.value}
                 onClick={() => set('color', c.value)}
-                className={`h-7 w-7 rounded-full ${form.color === c.value ? 'ring-2 ring-ink ring-offset-2' : ''}`}
+                className={`h-7 w-7 rounded-full ${form.color === c.value ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : ''}`}
                 style={{ backgroundColor: c.value }}
               />
             ))}

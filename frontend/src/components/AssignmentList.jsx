@@ -8,7 +8,7 @@ function AssignmentRow({ assignment: a, busy, onToggle, onEdit }) {
   const tone = dueTone(a);
   const color = a.course_color || DEFAULT_COLOR;
   const dueClass =
-    tone === 'overdue' ? 'font-medium text-[#b4233f]' : tone === 'today' ? 'font-medium text-ink' : 'text-muted';
+    tone === 'overdue' ? 'font-medium text-danger' : tone === 'today' ? 'font-medium text-ink' : 'text-muted';
 
   return (
     <li className="flex items-start gap-3 rounded-lg border border-line bg-surface p-3">

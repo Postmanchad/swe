@@ -73,7 +73,7 @@ export default function EventModal({ target, onClose, onSaved }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -194,7 +194,7 @@ export default function EventModal({ target, onClose, onSaved }) {
                     aria-label={c.name}
                     aria-pressed={form.color === c.value}
                     onClick={() => set('color', c.value)}
-                    className={`h-7 w-7 rounded-full ${form.color === c.value ? 'ring-2 ring-ink ring-offset-2' : ''}`}
+                    className={`h-7 w-7 rounded-full ${form.color === c.value ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : ''}`}
                     style={{ backgroundColor: c.value }}
                   />
                 ))}

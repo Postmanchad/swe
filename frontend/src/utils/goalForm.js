@@ -23,6 +23,7 @@ export const blankGoalForm = (kind = 'short_term') => ({
   priority: 'medium',
   status: 'active',
   targetDate: '',
+  showOnCalendar: true, // <--- Add this here
 });
 
 export const goalFormFrom = (goal) => ({
@@ -33,6 +34,7 @@ export const goalFormFrom = (goal) => ({
   priority: goal.priority,
   status: goal.status,
   targetDate: dateOnly(goal.target_date),
+  showOnCalendar: goal?.show_on_calendar ?? true, // <--- Add this here
 });
 
 export function goalPayloadFromForm(form) {
@@ -57,6 +59,7 @@ export function goalPayloadFromForm(form) {
       priority: form.priority,
       status: form.status,
       target_date: target.value,
+      show_on_calendar: Boolean(form.showOnCalendar), // <--- Add this here
     },
   };
 }

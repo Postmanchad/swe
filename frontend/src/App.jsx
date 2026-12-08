@@ -2,11 +2,15 @@ import { useState } from 'react';
 import AcademicsPage from './pages/AcademicsPage';
 import CalendarPage from './pages/CalendarPage';
 import GoalsPage from './pages/GoalsPage';
+import InsightsPage from './pages/InsightsPage';
+import SettingsPage from './pages/SettingsPage';
 
 const PAGES = [
   { id: 'calendar', label: 'Calendar', Page: CalendarPage },
   { id: 'academics', label: 'Courses & assignments', Page: AcademicsPage },
   { id: 'goals', label: 'Goals', Page: GoalsPage },
+  { id: 'insights', label: 'Insights', Page: InsightsPage },
+  { id: 'settings', label: 'Settings', Page: SettingsPage },
 ];
 
 export default function App() {

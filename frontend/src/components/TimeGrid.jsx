@@ -121,7 +121,7 @@ export default function TimeGrid({ days, today, events, onSelectDay, onCreate, o
                   const { col, cols } = layout[i];
                   const color = event.color || DEFAULT_COLOR;
                   const isDue = event.kind === 'assignment';
-                  const edge = event.overdue ? '#b4233f' : color;
+                  const edge = event.overdue ? 'var(--color-danger)' : color;
                   const height = Math.max(((endMin - startMin) / 60) * HOUR_HEIGHT, (MIN_VISUAL_MINUTES / 60) * HOUR_HEIGHT) - 2;
                   return (
                     <button
@@ -151,7 +151,7 @@ export default function TimeGrid({ days, today, events, onSelectDay, onCreate, o
                       {isDue ? (
                         <span
                           className={`block truncate font-medium ${event.done ? 'line-through opacity-60' : ''}`}
-                          style={{ color: event.overdue ? '#b4233f' : undefined }}
+                          style={{ color: event.overdue ? 'var(--color-danger)' : undefined }}
                         >
                           {event.done ? '✓ ' : ''}Due {formatClock(event.start)} · {event.title}
                         </span>

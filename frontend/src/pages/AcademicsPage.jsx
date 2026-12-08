@@ -74,7 +74,7 @@ export default function AcademicsPage() {
               setActionError('');
               reloadAll();
             }}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-accent-text hover:underline"
           >
             Retry
           </button>

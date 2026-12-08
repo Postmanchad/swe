@@ -14,7 +14,8 @@ export const WEEKDAY_LONG = [
 export const WEEKDAY_SHORT = WEEKDAY_LONG.map((d) => d.slice(0, 3));
 
 export function startOfDay(d) {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const date = d instanceof Date ? d : new Date(d || Date.now());
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 export function addDays(d, n) {
